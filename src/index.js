@@ -4,9 +4,9 @@ window.onload = () => {
       {
         client_id: "b75457f4ef2c4afe96fc08751c02acf7",
         response_type: "token",
-        redirect_uri: "https://oauth-master-class-src-dvll.vercel.app/token.html",
+        redirect_uri: "https://oauth-master-class-src-nine.vercel.app/token.html",
       },
-      "https://oauth-master-class-src-dvll.vercel.app",
+      "https://oauth-master-class-src-nine.vercel.app",
       {
         view: "button",
         parentId: "buttonContainer",
@@ -18,16 +18,12 @@ window.onload = () => {
       }
     )
       .then(({ handler }) => handler())
-      .then(async (data) => {
-        const result = await fetchYandexData(data.access_token);
-
-        authorize(result);
-
-        console.log(result, data);
+      .then((data) => {
+        if (data.access_token) {
+          document.getElementById("logs").textContent =
+            "Авторизация прошла успешно";
+        }
       })
       .catch((error) => console.log("Что-то пошло не так: ", error));
-      .then(({ handler }) => handler())
-      .then((data) => console.log("Сообщение с токеном", data))
-      .catch((error) => console.log("Обработка ошибки", error));
   };
 };
