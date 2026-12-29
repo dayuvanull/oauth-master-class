@@ -1,3 +1,3 @@
 window.onload = () => {
-  YaSendSuggestToken(https://oauth-master-class-src-dvll.vercel.app/)
+  YaSendSuggestToken("https://oauth-master-class-src-dvll.vercel.app/");
 };
